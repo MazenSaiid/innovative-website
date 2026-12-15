@@ -1,0 +1,29 @@
+{
+  "name": "innovative-work-solutions-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Innovative Work Solutions corporate website (Next.js, server-rendered for SEO).",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "nodemailer": "6.10.1",
+    "server-only": "0.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "@types/nodemailer": "6.4.17",
+    "@types/react": "19.1.8",
+    "@types/react-dom": "19.1.6",
+    "typescript": "5.8.3"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}

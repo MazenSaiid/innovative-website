@@ -1,0 +1,85 @@
+/* Central site configuration. Edit links and figures here. */
+
+export const SITE = {
+  name: 'Innovative Work Solutions',
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://innovative-bpo.com').replace(/\/$/, ''),
+  tagline: 'Passionate service, flexible solutions, lasting partnerships',
+  description:
+    'Innovative Work Solutions is a BPO company headquartered in Cairo, Egypt, delivering multilingual customer support, healthcare operations, back-office, sales and IT outsourcing for global clients.',
+  hq: 'Heliopolis, Cairo, Egypt',
+};
+
+const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').replace(/\D/g, '');
+
+export const SOCIAL = {
+  /* All external links come from environment variables (.env.local locally, hosting settings in production).
+     A link that is not set is simply hidden. */
+  facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || '',
+  instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || '',
+  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || '',
+  whatsapp: whatsappNumber
+    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hello Innovative Work Solutions, I would like to know more about your services.')}`
+    : '',
+};
+
+/* Head office contact details */
+export const CONTACT = {
+  address: 'Heliopolis, Cairo, Egypt',
+  locality: 'Heliopolis',
+  city: 'Cairo',
+  country: 'EG',
+  phone: '010 04000000',
+  phoneIntl: '+201004000000',
+  email: 'social.media@innovativewsbpo.com',
+  lat: 30.08167839050293,
+  lng: 31.340087890625,
+  mapsUrl: process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL || '',
+};
+
+/* Privacy Policy / Terms of Service settings (to be confirmed by management / legal advisor) */
+export const LEGAL = {
+  updated: 'December 2026',
+  privacyEmail: 'social.media@innovativewsbpo.com',
+  retentionInquiries: '24 months',
+  retentionApplications: '12 months',
+  governingLaw: 'the Arab Republic of Egypt',
+  courts: 'the competent courts of Cairo, Egypt',
+};
+
+/* Google Analytics 4 measurement ID (e.g. G-XXXXXXX). Leave empty to disable analytics and the cookie banner. */
+export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || '';
+
+/* Until the WhatsApp number is provided, the WhatsApp buttons open the contact form. */
+export const WHATSAPP_FALLBACK = '/contact#consultation';
+
+export const NAV = [
+  { href: '/', label: 'Our Story' },
+  { href: '/our-values', label: 'Our Values' },
+  { href: '/services', label: 'Services' },
+  { href: '/careers', label: 'Careers' },
+  { href: '/contact', label: 'Contact' },
+];
+
+export const CONSULT_HREF = '/contact#consultation';
+export const APPLY_HREF = '/careers#apply';
+
+/* Languages: across the website we only show the count (LANGUAGE_COUNT).
+   The full list (LANGUAGES) appears only in the frequently asked questions. */
+export const LANGUAGE_COUNT = 9;
+export const LANGUAGES = ['Arabic', 'English', 'Spanish', 'French', 'German', 'Dutch', 'Italian'];
+
+/* "Innovative at a glance" figures */
+export const GLANCE = [
+  { value: 3, suffix: '', label: 'Countries', sub: 'Global Presence' },
+  { value: 3, suffix: '', label: 'Sites', sub: 'Operational Locations' },
+  { value: 2, suffix: 'K+', label: 'Employees', sub: 'Our People' },
+  { value: LANGUAGE_COUNT, suffix: '+', label: 'Languages', sub: 'Multilingual Capabilities' },
+  { value: 10, suffix: '+', label: 'Industries', sub: 'Industries We Serve' },
+];
+
+export const CERTIFICATIONS = [
+  { title: 'HIPAA Compliance', sub: 'Healthcare data protection', icon: 'shield' as const },
+  { title: 'ISO 27001 Certified', sub: 'Information security management', icon: 'lock' as const },
+];
+
+export const COST_EFFICIENCY = 60; // percent
