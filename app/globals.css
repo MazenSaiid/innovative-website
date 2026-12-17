@@ -514,7 +514,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 1180px) {
   .pill, .cta-head { display: none; }
   .burger { display: grid; }
-  .foot-grid { grid-template-columns: 1fr 1fr; }
   .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1000px) { .svc-grid { --cols: 2; } }
@@ -539,7 +538,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .btn-row .btn { flex: 1 1 100%; }
   .car-track { aspect-ratio: 4 / 3; }
   .car-arrow { width: 38px; height: 38px; }
-  .foot-grid { grid-template-columns: 1fr; }
   .faq details p { padding-right: 0; }
   .detail-head { flex-direction: column; align-items: flex-start; }
   .node { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
@@ -688,3 +686,27 @@ address { font-style: normal; }
 
 /* No floating dots next to the rotating wheel (they were confusing) */
 .page-hero:has(.orbit) .shapes .dot { display: none; }
+
+/* Footer: tidy on every screen size
+   - tablet: brand across the top, then three columns (links / services / contact)
+   - phone: brand, then links and services side by side, then contact */
+@media (max-width: 1180px) {
+  .foot-grid { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.1fr) minmax(0, 1.4fr); }
+  .foot-brand { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px 32px; padding-bottom: 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+  .foot-brand img { margin: 0; width: 190px; }
+  .foot-brand p { margin: 0; max-width: 560px; }
+}
+@media (max-width: 900px) {
+  .foot-brand { grid-template-columns: minmax(0, 1fr) auto; }
+  .foot-brand img { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .site-footer { padding-top: 54px; }
+  .foot-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 30px 20px; }
+  .foot-brand { grid-template-columns: 1fr; gap: 16px; padding-bottom: 24px; }
+  .foot-grid > div:last-child { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+  .foot-h { margin-bottom: 10px; }
+  .site-footer nav li { margin-bottom: 0; }
+  .site-footer nav a { font-size: 0.93rem; line-height: 1.35; padding: 7px 0; }
+  .foot-bot { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 34px; }
+}
