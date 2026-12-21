@@ -6,7 +6,7 @@ export const SITE = {
   tagline: 'Passionate service, flexible solutions, lasting partnerships',
   description:
     'Innovative Work Solutions is a BPO company headquartered in Cairo, Egypt, delivering multilingual customer support, healthcare operations, back-office, sales and IT outsourcing for global clients.',
-  hq: 'Heliopolis, Cairo, Egypt',
+  hq: 'Nasr City, Cairo, Egypt',
 };
 
 const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').replace(/\D/g, '');
@@ -24,9 +24,11 @@ export const SOCIAL = {
 
 /* Head office contact details */
 export const CONTACT = {
-  address: 'Heliopolis, Cairo, Egypt',
-  locality: 'Heliopolis',
-  city: 'Cairo',
+  address: '32 El-Nozha, Al Golf, Nasr City, Cairo Governorate 11757, Egypt',
+  street: '32 El-Nozha, Al Golf',
+  locality: 'Nasr City',
+  region: 'Cairo Governorate',
+  postalCode: '11757',
   country: 'EG',
   phone: '010 04000000',
   phoneIntl: '+201004000000',

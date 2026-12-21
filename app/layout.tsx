@@ -61,7 +61,7 @@ const org = {
   logo: `${SITE.url}/images/logo-horizontal.png`,
   slogan: SITE.tagline,
   description: SITE.description,
-  address: { '@type': 'PostalAddress', addressLocality: CONTACT.locality, addressRegion: CONTACT.city, addressCountry: CONTACT.country },
+  address: { '@type': 'PostalAddress', streetAddress: CONTACT.street, addressLocality: CONTACT.locality, addressRegion: CONTACT.region, postalCode: CONTACT.postalCode, addressCountry: CONTACT.country },
   geo: { '@type': 'GeoCoordinates', latitude: CONTACT.lat, longitude: CONTACT.lng },
   ...(CONTACT.mapsUrl ? { hasMap: CONTACT.mapsUrl } : {}),
   telephone: CONTACT.phoneIntl,

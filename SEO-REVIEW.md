@@ -53,7 +53,7 @@ plus a manual review of the code.
 3. **Old WordPress URLs with a trailing slash** (e.g. `/about-us/`) take two redirect hops (remove slash → new page). Google follows these fine; no action needed.
 4. **After launch:**
    - verify the domain in Google Search Console and Bing Webmaster Tools, submit `/sitemap.xml` and request indexing of the 10 pages
-   - create a Google Business Profile for the Heliopolis office (local search and Maps)
+   - create a Google Business Profile for the head office (32 El-Nozha, Al Golf, Nasr City) (local search and Maps)
    - run PageSpeed Insights on the live URL
    - add Google Analytics 4 with a cookie banner
 

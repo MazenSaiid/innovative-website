@@ -47,4 +47,4 @@ Two short setups. Both are free. Use a **company** account (not a personal one) 
 - Search Console > **Pages**: confirm all pages show as **Indexed**.
 - Search Console > **Performance**: see which searches bring visitors.
 - Check **Enhancements** for FAQ / breadcrumb rich results.
-- Create a **Google Business Profile** for the Heliopolis office (https://business.google.com) so the company appears in Google Maps and local results.
+- Create a **Google Business Profile** for the head office (32 El-Nozha, Al Golf, Nasr City) (https://business.google.com) so the company appears in Google Maps and local results.

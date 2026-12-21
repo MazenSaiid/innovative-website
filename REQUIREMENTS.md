@@ -79,10 +79,10 @@
 
 ## 6. Social links & WhatsApp
 
-- [x] Facebook: https://www.facebook.com/share/19tBrfgGBu/?mibextid=wwXIfr
-- [x] Instagram: https://www.instagram.com/innovativewsbpo
+- [x] Facebook: https://www.facebook.com/profile.php?id=61578282573110
+- [x] Instagram: https://www.instagram.com/innovativewsbpo/
 - [ ] WhatsApp: number **TBD** *(until set, WhatsApp buttons open the contact form)*
-- [x] LinkedIn: https://www.linkedin.com/company/innovativebpo
+- [x] LinkedIn: https://www.linkedin.com/company/innovative-ws/
 - [x] Facebook, Instagram, LinkedIn and WhatsApp icons in the **header and the footer** on every page.
 - [x] WhatsApp also available as a floating button, visible and accessible on all pages and devices.
 
@@ -182,7 +182,7 @@
 - [ ] Additional services content
 - [ ] High-resolution company photos (office/building/team), if available
 - [x] LinkedIn page URL
-- [x] Head office contact details (Heliopolis, Cairo · 010 04000000 · social.media@innovativewsbpo.com). The address opens Google Maps. Shown in the footer, on the Contact page and in structured data.
+- [x] Head office contact details (32 El-Nozha, Al Golf, Nasr City, Cairo Governorate 11757, Egypt · 010 04000000 · social.media@innovativewsbpo.com). The address opens Google Maps. Shown in the footer, on the Contact page and in structured data.
 - [ ] USA and India office addresses (if they should be listed)
 - [ ] Open positions for the Careers page (if any)
 - [ ] Hosting/domain access for deployment and DNS

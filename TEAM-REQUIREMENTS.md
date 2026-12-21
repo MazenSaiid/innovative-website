@@ -17,7 +17,8 @@ Please reply with each item below. Items marked ⚠ block the launch.
 
 ## 3. Contact details
 - **WhatsApp number:** is it the same as **010 04000000**? If not, the WhatsApp number to use. (Until set, the WhatsApp buttons open the contact form.)
-- **Full head-office address** (building, street, postal code) for Google Business Profile and local search. We currently show "Heliopolis, Cairo, Egypt" with the map pin.
+- ✓ **Head-office address received:** 32 El-Nozha, Al Golf, Nasr City, Cairo Governorate 11757, Egypt (now on the website, opens Google Maps).
+- ✓ **Social links received:** Facebook, Instagram and LinkedIn (now on the website).
 - **USA and India offices:** should they be listed? If yes, the addresses.
 
 ## 4. Legal pages (drafts are already on the website)
@@ -27,7 +28,7 @@ Drafts of the **Privacy Policy** (`/privacy-policy`) and **Terms of Service** (`
 - **Governing law / courts:** Egypt, courts of Cairo (proposed).
 
 ## 5. Content
-- ⚠ **Photos:** real office/team photos (recommended) or licensed high-resolution stock photos. The photos sent so far have watermarks (Dreamstime, Vecteezy) or are unlicensed previews (iStock), so they can't be used. The Pexels photo is in use.
+- ⚠ **Photos:** pending from the photographer (final edited photos). Real office/team photos (recommended) or licensed high-resolution stock photos. The photos sent so far have watermarks (Dreamstime, Vecteezy) or are unlicensed previews (iStock), so they can't be used. The Pexels photo is in use.
 - **Additional services:** text for the new services (title, short description, list of sub-services). Each new service gets its own card and page automatically.
 - **Review of the expanded service pages:** each service page now has extra sections (who it's for, why Egypt, how we work, more FAQs), written from our existing content. Marketing should review the wording.
 - **Open job positions** (title, language, short description), if any, for the Careers page.
