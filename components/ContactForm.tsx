@@ -17,6 +17,7 @@ export default function ContactForm({ services }: { services: string[] }) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email || '')) errs.email = 'Please enter a valid email address.';
     if (!/^[+()\d\s.-]{7,20}$/.test(data.phone || '')) errs.phone = 'Please enter a valid phone number.';
     if (!data.message?.trim() || data.message.trim().length < 10) errs.message = 'Please tell us a little about your needs (at least 10 characters).';
+    if (data.consent !== 'yes') errs.consent = 'Please tick this box to agree before sending your request.';
     setErrors(errs);
     if (Object.keys(errs).length) {
       form.querySelector<HTMLElement>(`[name="${Object.keys(errs)[0]}"]`)?.focus();
@@ -89,6 +90,14 @@ export default function ContactForm({ services }: { services: string[] }) {
         <textarea id="c-msg" name="message" rows={5} placeholder="Tell us about your goals, team size, languages or timeline" {...aria('message')} />
         {err('message')}
       </div>
+      {/* Required consent (unticked by default) */}
+      <div className="field f-check-field">
+        <label className={`f-check${errors.consent ? ' bad' : ''}`} htmlFor="c-consent">
+          <input id="c-consent" name="consent" type="checkbox" value="yes" onChange={(e) => e.target.checked && setErrors((x) => ({ ...x, consent: '' }))} {...aria('consent')} />
+          <span>I agree that Innovative may use my details to contact me about my request, as described in the <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>. *</span>
+        </label>
+        {err('consent')}
+      </div>
       {/* Honeypot: hidden from people, catches bots */}
       <div className="hp" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       {status.kind === 'error' && <p className="f-alert" role="alert">{status.msg}</p>}
@@ -96,7 +105,6 @@ export default function ContactForm({ services }: { services: string[] }) {
         <span>{status.kind === 'sending' ? 'Sending…' : 'Book Your Complimentary Consultation'}</span>
         <Icon name="arrow" />
       </button>
-      <p className="f-consent">By submitting, you agree to our <a href="/privacy-policy">Privacy Policy</a>. Your details are only used to respond to your request.</p>
     </form>
   );
 }

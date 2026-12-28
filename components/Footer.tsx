@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { NAV, SITE, CONTACT, CONSULT_HREF, APPLY_HREF, GA_ID, CERTIFICATIONS } from '@/lib/site';
+import { NAV, SITE, CONTACT, SOCIAL, WHATSAPP_DISPLAY, CONSULT_HREF, APPLY_HREF, GA_ID, CERTIFICATIONS } from '@/lib/site';
 import { CookieSettingsLink } from './Analytics';
 import { SERVICES } from '@/lib/services';
 import SocialLinks from './SocialLinks';
-import Icon from './Icon';
+import Icon, { SocialIcon } from './Icon';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -30,7 +30,9 @@ export default function Footer() {
             <h3 className="foot-h">Get in touch</h3>
             <ul className="foot-contact">
               <li><Icon name="pin" /><address>{CONTACT.mapsUrl ? <a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`${CONTACT.address} (open in Google Maps)`}>{CONTACT.address}</a> : CONTACT.address}<br />Global presence: USA · India</address></li>
-              <li><Icon name="phone" /><a href={`tel:${CONTACT.phoneIntl}`}>{CONTACT.phone}</a></li>
+              {SOCIAL.whatsapp && (
+                <li><SocialIcon name="whatsapp" /><a href={SOCIAL.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`Chat with us on WhatsApp: ${WHATSAPP_DISPLAY}`}>{WHATSAPP_DISPLAY}</a></li>
+              )}
               <li><Icon name="mail" /><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
               <li><Icon name="cal" /><Link href={CONSULT_HREF}>Request a consultation</Link></li>
               <li><Icon name="brief" /><Link href={APPLY_HREF}>Apply for a job</Link></li>

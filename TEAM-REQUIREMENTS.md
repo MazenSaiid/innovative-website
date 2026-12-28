@@ -3,12 +3,10 @@
 Please reply with each item below. Items marked ⚠ block the launch.
 
 ## 1. Email (forms)
-- ⚠ **Marketing email address**: receives consultation / contact requests.
-- ⚠ **HR email address**: receives job applications with CVs attached.
-- ⚠ **Email sending service** the website should use to send these emails and the confirmations to visitors. One of:
-  - the company mail system (Google Workspace or Microsoft 365): an account/app password for a sender like `no-reply@…`, or
-  - a sending service such as SendGrid, Brevo or Resend (free tiers are enough).
-- ⚠ **"From" address** for the emails (e.g. `no-reply@innovativewsbpo.com`) and access to the **domain's DNS** to add SPF/DKIM records, so the emails don't land in spam.
+- ✓ **Marketing inbox:** marketing@innovativewsbpo.com (receives consultation requests; also the contact email shown on the website).
+- ✓ **HR inbox:** jobs@innovativewsbpo.com (receives job applications with CVs attached). Set on the website.
+- ⚠ **Sending account `no-reply@innovativewsbpo.com`** (requested from Eng. Mouhab): a Google Workspace account that sends all website emails. It needs **2-Step Verification** and a Google **App password**, entered only in the website settings (`SMTP_PASS`). Visitors' replies go to marketing@ / jobs@ automatically.
+- ⚠ **SPF / DKIM / DMARC** for innovativewsbpo.com (IT to confirm), so the website emails don't land in spam.
 
 ## 2. Domain & hosting
 - ⚠ **Which domain is the website?** The site currently uses **innovative-bpo.com**, but the company email uses **innovativewsbpo.com**.
@@ -16,23 +14,25 @@ Please reply with each item below. Items marked ⚠ block the launch.
 - ⚠ **Domain registrar / DNS access** (GoDaddy, Namecheap, Cloudflare, etc.) to point the domain to the new website at launch.
 
 ## 3. Contact details
-- **WhatsApp number:** is it the same as **010 04000000**? If not, the WhatsApp number to use. (Until set, the WhatsApp buttons open the contact form.)
-- ✓ **Head-office address received:** 32 El-Nozha, Al Golf, Nasr City, Cairo Governorate 11757, Egypt (now on the website, opens Google Maps).
-- ✓ **Social links received:** Facebook, Instagram and LinkedIn (now on the website).
-- **USA and India offices:** should they be listed? If yes, the addresses.
+- ✓ **WhatsApp number:** +1 (516) 965-0805. Used by all WhatsApp buttons and shown in the footer and the form emails.
+- ✓ **Head-office address:** 32 El-Nozha, Al Golf, Nasr City, Cairo Governorate 11757, Egypt (opens Google Maps). Only the Egypt office is listed.
+- ✓ **USA and India:** kept as they are ("Global presence: USA · India"), no addresses.
+- ✓ **Social links:** Facebook, Instagram and LinkedIn.
 
-## 4. Legal pages (drafts are already on the website)
-Drafts of the **Privacy Policy** (`/privacy-policy`) and **Terms of Service** (`/terms-of-service`) are written. Management or a legal advisor needs to approve them and confirm:
-- **Privacy contact email** (currently `social.media@innovativewsbpo.com`; a dedicated address like `privacy@…` is recommended).
-- **How long data is kept:** consultation requests **24 months**, job applications/CVs **12 months** (proposed).
-- **Governing law / courts:** Egypt, courts of Cairo (proposed).
+## 4. Legal pages
+- ✓ **Privacy Policy** and **Terms of Service** updated to Salma Amr's final versions (December 2026), word for word. Her notes for confirmation were checked:
+  - "Form submissions are delivered by email and are not stored on the website": confirmed (the forms only send emails; nothing is saved).
+  - Cookies section: confirmed (banner with Accept / Decline, Google Analytics loads only after Accept, "Cookie settings" in the footer). This text appears once a Google Analytics ID is set; without one, the page says no analytics cookies are used.
+- ✓ **Consent checkboxes** added to both forms (required, unticked by default, linking to the Privacy Policy), checked by the website server as well. The emails to the marketing and HR teams record the consent.
+- ✓ **Data retention:** consultation requests **24 months**, job applications/CVs **6 months after the recruitment decision**.
+- **Last updated date:** set to the publication date at launch (`LEGAL.updated` in `lib/site.ts`, currently "December 2026").
 
 ## 5. Content
-- ⚠ **Photos:** pending from the photographer (final edited photos). Real office/team photos (recommended) or licensed high-resolution stock photos. The photos sent so far have watermarks (Dreamstime, Vecteezy) or are unlicensed previews (iStock), so they can't be used. The Pexels photo is in use.
-- **Additional services:** text for the new services (title, short description, list of sub-services). Each new service gets its own card and page automatically.
-- **Review of the expanded service pages:** each service page now has extra sections (who it's for, why Egypt, how we work, more FAQs), written from our existing content. Marketing should review the wording.
-- **Open job positions** (title, language, short description), if any, for the Careers page.
-- **Confirmation of published figures:** HIPAA compliance, ISO 27001 (certificate number if we want to show it), 2K+ employees, 3 countries, 3 sites, 10+ industries, up to 60% lower operational costs.
+- ✓ **Photos received** from the photographer (December 2026) and placed across the website; each photo is used once. No stock photos are used.
+- ✓ **Careers page:** application form only, no vacancies listed (confirmed).
+- ✓ **HIPAA compliance and ISO 27001:** mentioned on the website; certificates are not displayed (confirmed).
+- ✓ **Additional services:** none to add at the moment (confirmed).
+- **Website content document:** the team's review is in progress; changes will be applied once it is sent.
 
 ## 6. Analytics & search (see `LAUNCH-SETUP.md`)
 - **Do we want Google Analytics?** If yes, the **Measurement ID (`G-…`)** from a company Google account. A cookie banner is shown automatically.

@@ -42,7 +42,7 @@ plus a manual review of the code.
 ### Other
 - [x] All images have `alt` text; images are served as AVIF/WebP and lazy-loaded below the fold.
 - [x] Open Graph and Twitter card tags (with a 1200×630 preview image) on every page.
-- [x] Valid JSON-LD on every page; head office address, phone, email, map coordinates and social profiles (Facebook, Instagram, LinkedIn) are included.
+- [x] Valid JSON-LD on every page; head office address, WhatsApp number, email, map coordinates and social profiles (Facebook, Instagram, LinkedIn) are included.
 - [x] Clean, keyword-focused URLs (e.g. `/services/healthcare`).
 - [x] Mobile-friendly: no sideways scrolling from 360 px to 1920 px.
 

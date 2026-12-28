@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { sendMail, mailConfigured, MAIL, layout, rows, esc } from '@/lib/mailer';
+import { sendMail, mailConfigured, MAIL, layout, rows, esc, p, panel, steps, button, url, cairoTime, textFooter } from '@/lib/mailer';
 import { rateLimited, clientIp, clean, isEmail, isPhone, oneLine } from '@/lib/guard';
 
 export const runtime = 'nodejs';
@@ -30,7 +30,9 @@ export async function POST(req: Request) {
     service: oneLine(clean(body.service, 160)),
     message: clean(body.message, 5000),
   };
-  if (!d.name || !isEmail(d.email) || !isPhone(d.phone) || d.message.length < 10) {
+  // The consent checkbox is required (unticked by default on the form).
+  const consent = body.consent === 'yes';
+  if (!d.name || !isEmail(d.email) || !isPhone(d.phone) || d.message.length < 10 || !consent) {
     return NextResponse.json({ error: 'Please check the highlighted fields and try again.' }, { status: 422 });
   }
 
@@ -40,30 +42,52 @@ export async function POST(req: Request) {
   }
 
   try {
+    const first = d.name.split(' ')[0];
+    const details: [string, string][] = [
+      ['Name', d.name], ['Company', d.company], ['Email', d.email], ['Phone', d.phone], ['Service', d.service], ['Message', d.message],
+    ];
+    const consentRow: [string, string] = ['Consent', 'Agreed that Innovative may use these details to contact them about this request (Privacy Policy)'];
+
+    // 1) To the marketing team
     await sendMail({
       to: MAIL.marketing,
       replyTo: `${d.name} <${d.email}>`,
       subject: `New consultation request: ${d.name}${d.company ? ` (${d.company})` : ''}`,
-      text: `New consultation request\n\nName: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone}\nCompany: ${d.company}\nService: ${d.service}\n\nMessage:\n${d.message}`,
-      html: layout(
-        'New consultation request',
-        `<p style="font-size:14px;margin:0 0 16px">A new request was submitted on the website. Reply to this email to answer the client directly.</p>${rows([
-          ['Name', d.name], ['Email', d.email], ['Phone', d.phone], ['Company', d.company], ['Service', d.service], ['Message', d.message],
-        ])}`,
-      ),
+      text: `New consultation request (${cairoTime()})\n\nName: ${d.name}\nCompany: ${d.company}\nEmail: ${d.email}\nPhone: ${d.phone}\nService: ${d.service}\nConsent: ${consentRow[1]}\n\nMessage:\n${d.message}\n\nReply to this email to answer ${first} directly.`,
+      html: layout({
+        audience: 'team',
+        chip: 'New consultation request',
+        preheader: `${d.name}${d.company ? ` from ${d.company}` : ''} is interested in ${d.service || 'our services'}.`,
+        title: `${esc(d.name)}${d.company ? ` <span style="color:#56657e;font-weight:500">from ${esc(d.company)}</span>` : ''} would like to talk`,
+        body: `${p(`A new consultation request was submitted on the website on <b>${esc(cairoTime())}</b>. Simply reply to this email to answer ${esc(first)} directly.`)}
+          <div style="margin:4px 0 14px">${button(`Reply to ${first}`, `mailto:${d.email}?subject=${encodeURIComponent('Your consultation request | Innovative Work Solutions')}`)}${button(`Call ${first}`, `tel:${d.phone.replace(/[^\d+]/g, '')}`, 'secondary')}</div>
+          ${panel('Request details', rows([...details, consentRow]))}`,
+      }),
     });
 
-    const first = esc(d.name.split(' ')[0]);
+    // 2) Confirmation to the visitor
     await sendMail({
       to: `${d.name} <${d.email}>`,
+      replyTo: MAIL.marketing, // sent from no-reply@, but the visitor's replies reach the marketing team
       subject: 'We received your request | Innovative Work Solutions',
-      text: `Hi ${d.name.split(' ')[0]},\n\nWelcome, and thank you for reaching out to Innovative Work Solutions! We've received your request and a member of our team will contact you shortly.\n\nLet's grow together,\nThe Innovative Work Solutions team`,
-      html: layout(
-        `Welcome, ${first}!`,
-        `<p style="font-size:15px;line-height:1.6;margin:0 0 14px">Thank you for reaching out to <b>Innovative Work Solutions</b>. We&#39;ve received your request${d.service ? ` about <b>${esc(d.service)}</b>` : ''}, and a member of our team will contact you shortly.</p>
-         <p style="font-size:15px;line-height:1.6;margin:0 0 14px">In the meantime, feel free to reply to this email with anything else you&#39;d like us to know.</p>
-         <p style="font-size:15px;line-height:1.6;margin:0 0 22px">Let&#39;s grow together,<br><b>The Innovative Work Solutions team</b></p>`,
-      ),
+      text: `Hi ${first},\n\nThank you for reaching out to Innovative Work Solutions! We've received your request${d.service ? ` about ${d.service}` : ''} and a member of our team will contact you shortly.\n\nWhat happens next:\n1. Our team reviews your request.\n2. A specialist contacts you by email or phone.\n3. Together we shape the right solution for your business.\n\nYour request:\nName: ${d.name}\nCompany: ${d.company}\nPhone: ${d.phone}\nService: ${d.service}\nMessage: ${d.message}\n\nLet's grow together,\nThe Innovative Work Solutions team${textFooter}`,
+      html: layout({
+        audience: 'client',
+        chip: 'Request received',
+        preheader: `Thank you, ${first}! We have received your request and will contact you shortly.`,
+        title: `Thank you, ${esc(first)}!`,
+        body: `${p(`Thank you for reaching out to <b>Innovative Work Solutions</b>. We&#39;ve received your request${d.service ? ` about <b>${esc(d.service)}</b>` : ''}, and a member of our team will contact you shortly.`)}
+          <div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0a6afb;margin:22px 0 12px">What happens next</div>
+          ${steps([
+            ['We review your request', 'Our team looks at your goals and the services you are interested in.'],
+            ['A specialist contacts you', 'We reach out by email or phone to learn more and answer your questions.'],
+            ['We shape your solution', 'Together we design the right outsourcing setup for your business.'],
+          ])}
+          ${panel('Your request', rows(details.filter(([k]) => k !== 'Email')))}
+          ${p('Want to add something? Just reply to this email.')}
+          <div style="margin:6px 0 8px">${button('Explore our services', url('/services'))}${button('Visit our website', url(), 'secondary')}</div>
+          ${p(`Let&#39;s grow together,<br><b style="color:#001c44">The Innovative Work Solutions team</b>`)}`,
+      }),
     });
   } catch (err) {
     console.error('[contact] send failed', err);

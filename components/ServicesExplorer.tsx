@@ -1,7 +1,8 @@
 'use client';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
-import { toneOf, type ServiceCategory } from '@/lib/services';
+import { SERVICE_PHOTO, toneOf, type ServiceCategory } from '@/lib/services';
 import Icon from './Icon';
 import { ServiceList, ServiceMap } from './ServiceLists';
 
@@ -43,6 +44,11 @@ export default function ServicesExplorer({ services }: { services: ServiceCatego
       {services.map((s, i) => (
         <Fragment key={s.slug}>
           <article className={`card svc-card toned tone-${toneOf(s.slug)}${open === s.slug ? ' is-open' : ''}`} style={{ ['--d' as string]: `${(i % cols) * 90}ms` }}>
+            {SERVICE_PHOTO[s.slug] && (
+              <div className="svc-img">
+                <Image src={SERVICE_PHOTO[s.slug].card.src} alt="" fill sizes="(max-width: 640px) 100vw, 620px" quality={90} style={{ objectPosition: SERVICE_PHOTO[s.slug].card.pos }} />
+              </div>
+            )}
             <span className="card-ic"><Icon name={s.icon} /></span>
             <h3>{s.title}</h3>
             <p className="clamp">{s.short}</p>

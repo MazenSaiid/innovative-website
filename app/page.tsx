@@ -6,7 +6,7 @@ import Carousel from '@/components/Carousel';
 import Icon from '@/components/Icon';
 import Shapes from '@/components/Shapes';
 import JsonLd from '@/components/JsonLd';
-import { CONSULT_HREF, GLANCE, LANGUAGES, LANGUAGE_COUNT, CERTIFICATIONS, COST_EFFICIENCY } from '@/lib/site';
+import { CONSULT_HREF, GLANCE, LANGUAGES, LANGUAGE_COUNT, CERTIFICATIONS, COST_EFFICIENCY, ogFor } from '@/lib/site';
 import { SERVICES, toneOf } from '@/lib/services';
 import { GALLERY } from '@/lib/gallery';
 
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   description:
     'Multilingual BPO company in Cairo, Egypt: customer support, healthcare, back-office, sales and IT outsourcing. Up to 60% lower operational costs.',
   alternates: { canonical: '/' },
+  openGraph: ogFor('/'),
 };
 
 const HOME_FAQ = [
@@ -58,7 +59,7 @@ export default function OurStoryPage() {
           <div className="duo">
             <Reveal as="article" className="story-card card toned tone-navy" effect="up">
               <div className="story-img">
-                <Image src="/images/team-desk.jpg" alt="Innovative customer support specialists working with headsets" fill sizes="(max-width: 900px) 100vw, 640px" quality={90} />
+                <Image src="/images/lounge-lets-grow.jpg" alt="Innovators relaxing in the office lounge in front of the Let's Grow wall" fill sizes="(max-width: 900px) 100vw, 640px" quality={90} />
               </div>
               <div className="story-body">
                 <p className="eyebrow">Our Story</p>
@@ -71,7 +72,7 @@ export default function OurStoryPage() {
             </Reveal>
             <Reveal as="article" className="story-card card toned tone-amber" effect="up" delay={150}>
               <div className="story-img">
-                <Image src="/images/team-floor.jpg" alt="Multilingual customer support team working with headsets in a modern office" fill sizes="(max-width: 900px) 100vw, 640px" quality={90} />
+                <Image src="/images/office-floor.jpg" alt="Innovative team members working on the operations floor in Cairo" fill sizes="(max-width: 900px) 100vw, 640px" quality={90} />
               </div>
               <div className="story-body">
                 <p className="eyebrow">Why Egypt</p>
@@ -134,6 +135,10 @@ export default function OurStoryPage() {
               </div>
             </Reveal>
           </div>
+          <Reveal as="figure" className="presence-map" effect="zoom">
+            <Image src="/images/global-presence-map.jpg" alt="World map showing Innovative Work Solutions locations in the USA, Egypt and India" width={2800} height={1445} sizes="(max-width: 1240px) 100vw, 1240px" quality={90} />
+            <figcaption>Headquartered in Cairo, Egypt, with a global presence in the USA and India.</figcaption>
+          </Reveal>
         </div>
       </section>
 

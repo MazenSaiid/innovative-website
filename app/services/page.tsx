@@ -6,7 +6,7 @@ import Icon from '@/components/Icon';
 import Shapes from '@/components/Shapes';
 import ServicesExplorer from '@/components/ServicesExplorer';
 import JsonLd from '@/components/JsonLd';
-import { CONSULT_HREF, SITE } from '@/lib/site';
+import { CONSULT_HREF, SITE, ogFor } from '@/lib/site';
 import { SERVICES } from '@/lib/services';
 
 export const metadata: Metadata = {
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   description:
     'Healthcare support, inbound & outbound customer support, back-office, sales and IT outsourcing services delivered from Egypt.',
   alternates: { canonical: '/services' },
+  openGraph: ogFor('/services'),
 };
 
 export default function ServicesPage() {

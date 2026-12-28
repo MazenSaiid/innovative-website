@@ -100,12 +100,12 @@
 ### 7.2 Careers: Apply now
 - [x] *Apply now* opens an application form: name, email, phone, position, message, **CV upload** (PDF/DOC/DOCX, size limit).
 - [ ] On submit:
-  - [x] Email with applicant details + CV attachment to the **HR team** *(built and tested; set `HR_EMAIL` when the address is provided)*
+  - [x] Email with applicant details + CV attachment to the **HR team** *(built and tested; `HR_EMAIL` = jobs@innovativewsbpo.com)*
   - [x] Confirmation email to the applicant.
 - [x] Same styling, validation and spam protection as the contact form.
 
 ### 7.3 Email delivery
-- [~] Sent server-side through SMTP (built). Choose the provider and set up SPF/DKIM for the sending domain: (company SMTP / Google Workspace, or Resend/SendGrid) with SPF/DKIM so mail doesn't land in spam.
+- [~] Sent server-side through Google Workspace SMTP from **no-reply@innovativewsbpo.com** (built). Waiting for IT to create no-reply@ (with an App password) and to confirm SPF/DKIM/DMARC so mail doesn't land in spam. Replies to confirmation emails go to marketing@ / HR.
 - [x] Recipient addresses stored in environment variables (easy to change, never in the code).
 
 ## 8. Responsive (same content on all devices)
@@ -128,7 +128,7 @@
 - [x] Exactly **one H1** per page; logical H2/H3 hierarchy (checked).
 - [x] Descriptive image `alt` text; images served as WebP/AVIF and lazy-loaded (Next.js Image).
 - [x] Open Graph + Twitter card tags (title, description, image) for social sharing.
-- [x] Structured data (JSON-LD): Organization/ProfessionalService (address, phone, email, map coordinates), Service, BreadcrumbList and FAQPage. JobPosting will be added once real job openings exist.
+- [x] Structured data (JSON-LD): Organization/ProfessionalService (address, WhatsApp number, email, map coordinates), Service, BreadcrumbList and FAQPage. JobPosting will be added once real job openings exist.
 - [x] Clean, keyword-rich URLs (e.g. `/services/inbound-customer-support`).
 - [x] Internal links between related services, industries and the contact page.
 
@@ -156,7 +156,8 @@
 
 ## 10b. Legal pages
 
-- [~] Privacy Policy (`/privacy-policy`) and Terms of Service (`/terms-of-service`) drafted, linked in the footer and under both forms. Need management / legal approval.
+- [x] Privacy Policy (`/privacy-policy`) and Terms of Service (`/terms-of-service`): Salma Amr's final versions (December 2026), linked in the footer and from both forms. The inquiries/privacy email is still to be decided (Marketing, BD and IT); marketing@ is shown until then.
+- [x] Required consent checkbox on both forms (unticked by default, links to the Privacy Policy), also checked on the server; the team emails record the consent.
 
 ## 10c. Team feedback on the first draft (December 2026)
 
@@ -182,7 +183,7 @@
 - [ ] Additional services content
 - [ ] High-resolution company photos (office/building/team), if available
 - [x] LinkedIn page URL
-- [x] Head office contact details (32 El-Nozha, Al Golf, Nasr City, Cairo Governorate 11757, Egypt · 010 04000000 · social.media@innovativewsbpo.com). The address opens Google Maps. Shown in the footer, on the Contact page and in structured data.
+- [x] Head office contact details (32 El-Nozha, Al Golf, Nasr City, Cairo Governorate 11757, Egypt · WhatsApp +1 (516) 965-0805 · marketing@innovativewsbpo.com). The address opens Google Maps. Shown in the footer, on the Contact page and in structured data.
 - [ ] USA and India office addresses (if they should be listed)
 - [ ] Open positions for the Careers page (if any)
 - [ ] Hosting/domain access for deployment and DNS

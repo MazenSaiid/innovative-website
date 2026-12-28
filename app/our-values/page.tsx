@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Reveal, Spotlight } from '@/components/Motion';
 import Orbit from '@/components/Orbit';
 import Icon from '@/components/Icon';
 import Shapes from '@/components/Shapes';
-import { CONSULT_HREF } from '@/lib/site';
+import { CONSULT_HREF, ogFor } from '@/lib/site';
 import type { IconName } from '@/lib/services';
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   description:
     'Our values: People First, Think Innovatively, Deliver Together, and our promise of Care, Excellence, Agility and Integrity.',
   alternates: { canonical: '/our-values' },
+  openGraph: ogFor('/our-values'),
 };
 
 const VALUES: { icon: IconName; title: string; lead: string; body: string[]; close: string[] }[] = [
@@ -55,7 +57,10 @@ const PROMISE: { icon: IconName; title: string; lead: string; body: string }[] =
 export default function OurValuesPage() {
   return (
     <>
-      <section className="page-hero">
+      <section className="page-hero page-hero-photo">
+        <div className="page-hero-bg" aria-hidden="true">
+          <Image src="/images/great-people-wall.jpg" alt="" fill priority sizes="100vw" quality={75} />
+        </div>
         <Shapes variant="c" />
         <div className="wrap page-hero-grid">
           <div>
@@ -117,11 +122,16 @@ export default function OurValuesPage() {
               </Reveal>
             ))}
           </div>
-          <Reveal className="promise-close">
-            <p>Our Promise is more than a statement.</p>
-            <p className="grad-text">It is how we show up every day.</p>
-            <Link href={CONSULT_HREF} className="btn btn-aqua"><span>Book Your Complimentary Consultation</span><Icon name="arrow" /></Link>
-          </Reveal>
+          <div className="promise-close">
+            <Reveal className="promise-photo" effect="left">
+              <Image src="/images/promise-team.jpg" alt="Smiling Innovative team member in front of the Our Promise wall: Care, Excellence, Agility and Integrity" fill sizes="(max-width: 960px) 100vw, 460px" quality={90} style={{ objectPosition: '50% 35%' }} />
+            </Reveal>
+            <Reveal className="promise-text" effect="right">
+              <p>Our Promise is more than a statement.</p>
+              <p className="grad-text">It is how we show up every day.</p>
+              <Link href={CONSULT_HREF} className="btn btn-aqua"><span>Book Your Complimentary Consultation</span><Icon name="arrow" /></Link>
+            </Reveal>
+          </div>
         </div>
       </section>
     </>

@@ -2,6 +2,8 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // The emails embed the logo from /public, so include it with the form API functions when deployed.
+  outputFileTracingIncludes: { '/api/*': ['./public/images/logo-horizontal-white.png'] },
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [360, 480, 640, 768, 1024, 1280, 1600, 1920, 2560, 3840],

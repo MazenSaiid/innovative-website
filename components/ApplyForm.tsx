@@ -35,6 +35,7 @@ export default function ApplyForm() {
     if (!/^[+()\d\s.-]{7,20}$/.test(get('phone'))) errs.phone = 'Please enter a valid phone number.';
     const ferr = checkFile(fd.get('cv') as File | null);
     if (ferr) errs.cv = ferr;
+    if (get('consent') !== 'yes') errs.consent = 'Please tick this box to agree before sending your application.';
     setErrors(errs);
     if (Object.keys(errs).filter((k) => errs[k]).length) {
       form.querySelector<HTMLElement>(`[name="${Object.keys(errs)[0]}"]`)?.focus();
@@ -94,13 +95,20 @@ export default function ApplyForm() {
         </label>
         {err('cv')}
       </div>
+      {/* Required consent (unticked by default) */}
+      <div className="field f-check-field">
+        <label className={`f-check${errors.consent ? ' bad' : ''}`} htmlFor="a-consent">
+          <input id="a-consent" name="consent" type="checkbox" value="yes" onChange={(e) => e.target.checked && setErrors((x) => ({ ...x, consent: '' }))} {...aria('consent')} />
+          <span>I agree that Innovative may use my CV and details to assess my application, as described in the <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>. *</span>
+        </label>
+        {err('consent')}
+      </div>
       <div className="hp" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       {status.kind === 'error' && <p className="f-alert" role="alert">{status.msg}</p>}
       <button className="btn btn-aqua btn-block" type="submit" disabled={status.kind === 'sending'}>
         <span>{status.kind === 'sending' ? 'Sending…' : 'Submit application'}</span>
         <Icon name="arrow" />
       </button>
-      <p className="f-consent">By applying, you agree to our <a href="/privacy-policy">Privacy Policy</a>. Your CV is shared only with our HR team.</p>
     </form>
   );
 }

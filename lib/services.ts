@@ -180,3 +180,31 @@ export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug
 export const TONES = ['blue', 'aqua', 'navy', 'amber', 'light'] as const;
 export type Tone = (typeof TONES)[number];
 export const toneOf = (slug: string): Tone => TONES[Math.max(0, SERVICES.findIndex((s) => s.slug === slug)) % TONES.length];
+
+/* Photos for each service. Every photo is used once on the whole site:
+   - card: the photo at the top of the service's card on the Services page
+   - banner: the photo behind the banner of the service's own page
+   pos = which part of the photo stays in view when it is cropped (x% y%). */
+type Photo = { src: string; pos?: string };
+export const SERVICE_PHOTO: Record<string, { card: Photo; banner: Photo }> = {
+  healthcare: {
+    card: { src: '/images/agent-care.jpg', pos: '50% 14%' },
+    banner: { src: '/images/team-workstations.jpg', pos: '50% 45%' },
+  },
+  'customer-support': {
+    card: { src: '/images/agent-phone.jpg', pos: '50% 38%' },
+    banner: { src: '/images/together-floor.jpg', pos: '50% 60%' },
+  },
+  'back-office': {
+    card: { src: '/images/operations-room.jpg', pos: '50% 55%' },
+    banner: { src: '/images/floor-innovators.jpg', pos: '50% 45%' },
+  },
+  'sales-business-support': {
+    card: { src: '/images/team-keep-growing.jpg', pos: '50% 30%' },
+    banner: { src: '/images/agent-typing.jpg', pos: '50% 30%' },
+  },
+  'business-solutions-it': {
+    card: { src: '/images/meeting-room.jpg', pos: '50% 50%' },
+    banner: { src: '/images/lead-grow-innovate.jpg', pos: '50% 45%' },
+  },
+};

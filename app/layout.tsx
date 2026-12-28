@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 import WhatsAppFab from '@/components/WhatsAppFab';
 import Analytics from '@/components/Analytics';
 import JsonLd from '@/components/JsonLd';
-import { SITE, SOCIAL, CONTACT } from '@/lib/site';
+import { SITE, SOCIAL, CONTACT, WHATSAPP_INTL, ogFor } from '@/lib/site';
 import { SERVICES } from '@/lib/services';
 
 /* One font for the whole website: Readex Pro (variable weight 160–700), self-hosted. */
@@ -32,12 +32,7 @@ export const metadata: Metadata = {
     'outbound telemarketing', 'lead generation outsourcing', 'IT outsourcing Egypt', 'nearshore outsourcing',
   ],
   alternates: { canonical: '/' },
-  openGraph: {
-    type: 'website',
-    siteName: SITE.name,
-    locale: 'en_US',
-    images: [{ url: '/images/og.jpg', width: 1200, height: 630, alt: 'Innovative Work Solutions headquarters in Cairo' }],
-  },
+  openGraph: ogFor('/'),
   twitter: { card: 'summary_large_image' },
   icons: { icon: '/images/mark.png', apple: '/images/mark.png' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
@@ -64,9 +59,9 @@ const org = {
   address: { '@type': 'PostalAddress', streetAddress: CONTACT.street, addressLocality: CONTACT.locality, addressRegion: CONTACT.region, postalCode: CONTACT.postalCode, addressCountry: CONTACT.country },
   geo: { '@type': 'GeoCoordinates', latitude: CONTACT.lat, longitude: CONTACT.lng },
   ...(CONTACT.mapsUrl ? { hasMap: CONTACT.mapsUrl } : {}),
-  telephone: CONTACT.phoneIntl,
+  ...(WHATSAPP_INTL ? { telephone: WHATSAPP_INTL } : {}),
   email: CONTACT.email,
-  contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: CONTACT.phoneIntl, email: CONTACT.email, availableLanguage: ['Arabic', 'English'] }],
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', ...(WHATSAPP_INTL ? { telephone: WHATSAPP_INTL } : {}), email: CONTACT.email, availableLanguage: ['Arabic', 'English'] }],
   areaServed: ['Worldwide'],
   knowsLanguage: ['ar', 'en', 'es', 'fr', 'de', 'nl', 'it'],
   sameAs: [SOCIAL.facebook, SOCIAL.instagram, SOCIAL.linkedin].filter(Boolean),

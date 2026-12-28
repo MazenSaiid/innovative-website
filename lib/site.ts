@@ -11,6 +11,14 @@ export const SITE = {
 
 const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').replace(/\D/g, '');
 
+/* WhatsApp number as shown on the website, e.g. +1 (516) 965-0805 (empty when not set) */
+export const WHATSAPP_DISPLAY =
+  whatsappNumber.length === 11 && whatsappNumber.startsWith('1')
+    ? `+1 (${whatsappNumber.slice(1, 4)}) ${whatsappNumber.slice(4, 7)}-${whatsappNumber.slice(7)}`
+    : whatsappNumber ? `+${whatsappNumber}` : '';
+/* The same number in international format for search engines (structured data), e.g. +15169650805 */
+export const WHATSAPP_INTL = whatsappNumber ? `+${whatsappNumber}` : '';
+
 export const SOCIAL = {
   /* All external links come from environment variables (.env.local locally, hosting settings in production).
      A link that is not set is simply hidden. */
@@ -22,6 +30,15 @@ export const SOCIAL = {
     : '',
 };
 
+/* Social sharing (Open Graph) settings for a page: shared image + the page's own address (og:url). */
+export const ogFor = (url: string) => ({
+  type: 'website' as const,
+  siteName: SITE.name,
+  locale: 'en_US',
+  url,
+  images: [{ url: '/images/og.jpg', width: 1200, height: 630, alt: 'Innovative Work Solutions headquarters in Cairo' }],
+});
+
 /* Head office contact details */
 export const CONTACT = {
   address: '32 El-Nozha, Al Golf, Nasr City, Cairo Governorate 11757, Egypt',
@@ -30,9 +47,7 @@ export const CONTACT = {
   region: 'Cairo Governorate',
   postalCode: '11757',
   country: 'EG',
-  phone: '010 04000000',
-  phoneIntl: '+201004000000',
-  email: 'social.media@innovativewsbpo.com',
+  email: 'marketing@innovativewsbpo.com',
   lat: 30.08167839050293,
   lng: 31.340087890625,
   mapsUrl: process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL || '',
@@ -41,9 +56,8 @@ export const CONTACT = {
 /* Privacy Policy / Terms of Service settings (to be confirmed by management / legal advisor) */
 export const LEGAL = {
   updated: 'December 2026',
-  privacyEmail: 'social.media@innovativewsbpo.com',
   retentionInquiries: '24 months',
-  retentionApplications: '12 months',
+  retentionApplications: '6 months',
   governingLaw: 'the Arab Republic of Egypt',
   courts: 'the competent courts of Cairo, Egypt',
 };

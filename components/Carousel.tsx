@@ -53,7 +53,7 @@ export default function Carousel({ slides, interval = 3000, label = 'Photo galle
             aria-label={`${k + 1} of ${n}`}
             aria-hidden={k !== i}
           >
-            <Image src={s.src} alt={s.alt} fill sizes="(max-width: 900px) 100vw, 1240px" quality={90} priority={k === 0} draggable={false} />
+            <Image src={s.src} alt={s.alt} fill sizes="(max-width: 1130px) 100vw, 1080px" quality={90} priority={k === 0} draggable={false} />
             {s.caption && <figcaption>{s.caption}</figcaption>}
           </figure>
         ))}

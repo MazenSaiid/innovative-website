@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Reveal } from '@/components/Motion';
@@ -6,9 +7,10 @@ import Icon from '@/components/Icon';
 import Shapes from '@/components/Shapes';
 import JsonLd from '@/components/JsonLd';
 import { ServiceList, ServiceMap } from '@/components/ServiceLists';
-import { SERVICES, getService, toneOf } from '@/lib/services';
+import { SERVICES, SERVICE_PHOTO, getService, toneOf } from '@/lib/services';
 import { MORE, STEPS } from '@/lib/service-content';
-import { CONSULT_HREF, SITE } from '@/lib/site';
+
+import { CONSULT_HREF, SITE, ogFor } from '@/lib/site';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -32,6 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: s.short.length > 155 ? s.short.slice(0, 152).replace(/\s+\S*$/, '') + '…' : s.short,
     keywords: s.keywords,
     alternates: { canonical: `/services/${s.slug}` },
+    openGraph: ogFor(`/services/${s.slug}`),
   };
 }
 
@@ -45,7 +48,10 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
 
   return (
     <>
-      <section className="page-hero page-hero-sm">
+      <section className="page-hero page-hero-sm page-hero-photo">
+        <div className="page-hero-bg" aria-hidden="true">
+          <Image src={SERVICE_PHOTO[s.slug].banner.src} alt="" fill priority sizes="100vw" quality={75} style={{ objectPosition: SERVICE_PHOTO[s.slug].banner.pos }} />
+        </div>
         <Shapes variant="c" />
         <div className="wrap">
           <nav className="crumbs anim-in" aria-label="Breadcrumb">

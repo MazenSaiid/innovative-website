@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ogFor } from '@/lib/site';
 import Image from 'next/image';
 import { Reveal } from '@/components/Motion';
 import Shapes from '@/components/Shapes';
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   description:
     'Book your complimentary consultation with Innovative Work Solutions. Tell us about your goals and our team will propose the right outsourcing solution.',
   alternates: { canonical: '/contact' },
+  openGraph: ogFor('/contact'),
 };
 
 export default function ContactPage() {
@@ -25,7 +27,7 @@ export default function ContactPage() {
               Tell us about your business and goals. Our team will get back to you shortly to explore the right solution for you.
             </p>
             <Reveal className="contact-photo" effect="zoom">
-              <Image src="/images/team-agent.jpg" alt="Customer support specialist with a headset" fill sizes="(max-width: 900px) 100vw, 560px" quality={90} />
+              <Image src="/images/agent-smile.jpg" alt="Smiling Innovative customer support specialist with a headset at her desk" fill sizes="(max-width: 900px) 100vw, 560px" quality={90} style={{ objectPosition: '50% 30%' }} />
               <span className="c-dot c1" /><span className="c-dot c2" /><span className="c-dot c3" />
             </Reveal>
           </div>

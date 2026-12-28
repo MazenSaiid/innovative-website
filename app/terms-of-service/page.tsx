@@ -1,23 +1,27 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import LegalPage from '@/components/LegalPage';
-import { CONTACT, SITE, LEGAL } from '@/lib/site';
+import { CONTACT, SITE, LEGAL, ogFor } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
   description: 'The terms that apply when you use the Innovative Work Solutions website, including content, intellectual property, links and liability.',
   alternates: { canonical: '/terms-of-service' },
+  openGraph: ogFor('/terms-of-service'),
 };
 
-/* DRAFT: to be approved by management / legal advisor before launch. */
+/* Text approved by Salma Amr (December 2026). The contact email comes from CONTACT.email (lib/site.ts). */
 export default function TermsOfService() {
   return (
     <LegalPage title="Terms of Service" updated={LEGAL.updated}>
       <h2>1. About these terms</h2>
       <p>
-        These terms apply to your use of this website, operated by {SITE.name}, {CONTACT.address}. By using the website you agree to these terms.
-        If you do not agree, please do not use the website. Our services are provided under separate written agreements with each client;
-        these terms do not create a client relationship.
+        These terms apply to your use of this website, operated by {SITE.name} (&ldquo;Innovative&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;), {CONTACT.address}.
+        By using the website, you agree to these terms. If you do not agree, please do not use the website.
+      </p>
+      <p>
+        Our services are provided under separate written agreements with each client, and these terms do not create a client relationship.
+        If anything in these terms conflicts with a signed client agreement, the agreement prevails.
       </p>
 
       <h2>2. Use of the website</h2>
@@ -25,13 +29,13 @@ export default function TermsOfService() {
         <li>Use the website only for lawful purposes and in a way that does not harm the website, us or other users.</li>
         <li>Do not attempt to gain unauthorized access to the website, its servers or any connected systems.</li>
         <li>Do not send spam, malicious files or false information through our forms.</li>
-        <li>Information you submit (including in job applications) must be accurate and must be yours to share.</li>
+        <li>Information you submit, including in job applications, must be accurate and must be yours to share.</li>
       </ul>
 
       <h2>3. Website content</h2>
       <p>
         The content on this website is provided for general information about our company and services. We work to keep it accurate and
-        up to date, but it does not constitute an offer, a contract or professional advice, and figures (such as cost savings) are indicative.
+        up to date, but it does not constitute an offer, a contract or professional advice, and figures such as cost savings are indicative.
         Specific services, prices and service levels are agreed in writing with each client.
       </p>
 
@@ -65,13 +69,10 @@ export default function TermsOfService() {
       <p>Our <Link href="/privacy-policy">Privacy Policy</Link> explains how we collect and use personal data submitted through the website.</p>
 
       <h2>9. Changes</h2>
-      <p>We may update these terms from time to time. The latest version is always available on this page.</p>
+      <p>We may update these terms from time to time. The latest version is always available on this page, with the date it was last updated.</p>
 
       <h2>10. Governing law</h2>
       <p>These terms are governed by the laws of {LEGAL.governingLaw}, and disputes are subject to the jurisdiction of {LEGAL.courts}.</p>
-
-      <h2>11. Contact</h2>
-      <p>Questions about these terms: <a href={`mailto:${LEGAL.privacyEmail}`}>{LEGAL.privacyEmail}</a>.</p>
     </LegalPage>
   );
 }
