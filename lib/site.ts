@@ -9,7 +9,8 @@ export const SITE = {
   hq: 'Nasr City, Cairo, Egypt',
 };
 
-const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').replace(/\D/g, '');
+/* Company WhatsApp number +1 (516) 965-0805. */
+const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '15169650805').replace(/\D/g, '');
 
 /* WhatsApp number as shown on the website, e.g. +1 (516) 965-0805 (empty when not set) */
 export const WHATSAPP_DISPLAY =
@@ -65,8 +66,6 @@ export const LEGAL = {
 /* Google Analytics 4 measurement ID (e.g. G-XXXXXXX). Leave empty to disable analytics and the cookie banner. */
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || '';
 
-/* Until the WhatsApp number is provided, the WhatsApp buttons open the contact form. */
-export const WHATSAPP_FALLBACK = '/contact#consultation';
 
 export const NAV = [
   { href: '/', label: 'Our Story' },
