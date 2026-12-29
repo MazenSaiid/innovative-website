@@ -21,11 +21,9 @@ export const WHATSAPP_DISPLAY =
 export const WHATSAPP_INTL = whatsappNumber ? `+${whatsappNumber}` : '';
 
 export const SOCIAL = {
-  /* All external links come from environment variables (.env.local locally, hosting settings in production).
-     A link that is not set is simply hidden. */
-  facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || '',
-  instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || '',
-  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || '',
+  facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || 'https://www.facebook.com/profile.php?id=61578282573110',
+  instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/innovativewsbpo/',
+  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || 'https://www.linkedin.com/company/innovative-ws/',
   whatsapp: whatsappNumber
     ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hello Innovative Work Solutions, I would like to know more about your services.')}`
     : '',
@@ -51,7 +49,7 @@ export const CONTACT = {
   email: 'marketing@innovativewsbpo.com',
   lat: 30.08167839050293,
   lng: 31.340087890625,
-  mapsUrl: process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL || '',
+  mapsUrl: process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('32 El-Nozha, Al Golf, Nasr City, Cairo Governorate 11757, Egypt')}`,
 };
 
 /* Privacy Policy / Terms of Service settings (to be confirmed by management / legal advisor) */
